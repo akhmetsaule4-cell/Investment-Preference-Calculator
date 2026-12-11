@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор инвестиционных преференций Казахстана — 2026</title>
+<meta name="description" content="Расчёт доступных инструментов инвестиционных преференций в Казахстане по сумме инвестиций. Нормы Предпринимательского кодекса РК на 2026 год.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1a2332;background:#f4f6fa;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{width:100%;max-width:900px;margin:0 auto;padding:0 20px}
+.section{padding:56px 0}
+.section-title{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:700;margin-bottom:12px;line-height:1.2}
+.section-sub{font-size:1rem;color:#4a5568;max-width:720px;margin-bottom:28px}
+
+/* ШАПКА */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:700;font-size:1rem;color:#1a2332;white-space:nowrap}
+.nav-links{display:flex;gap:22px;font-size:0.88rem;font-weight:500}
+.nav-links a{color:#4a5568;text-decoration:none}
+.nav-links a:hover{color:#0b5ed7}
+.burger{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#1a2332}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0f2447 0%,#1a3a6b 60%,#0b5ed7 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-10%;top:-30%;width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,0.04);pointer-events:none}
+.hero-content{max-width:780px;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:800;line-height:1.15;margin-bottom:16px}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,0.85);margin-bottom:28px;max-width:640px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;border-radius:9px;font-weight:600;font-size:0.92rem;border:none;cursor:pointer;transition:all 0.2s ease;text-decoration:none}
+.btn-primary{background:#fff;color:#0f2447}
+.btn-primary:hover{background:#e8edf5}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.5)}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.08)}
+
+/* КАЛЬКУЛЯТОР */
+.calc-wrap{background:#fff;border-radius:16px;padding:32px;border:1px solid #e2e8f0;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
+.calc-field{margin-bottom:18px}
+.calc-field label{display:block;font-weight:600;font-size:0.9rem;margin-bottom:6px}
+.calc-field input,.calc-field select{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #cbd5e1;font-size:1rem;font-family:inherit;background:#fff}
+.calc-field input:focus,.calc-field select:focus{outline:2px solid #0b5ed7;border-color:transparent}
+.calc-field .hint{font-size:0.78rem;color:#718096;margin-top:4px}
+
+.calc-result{background:#f0f7ff;border-radius:12px;padding:22px;margin-top:22px;font-size:0.95rem;border:1px solid #dbeafe}
+.calc-result .big{font-size:1.35rem;font-weight:800;color:#0b5ed7}
+.calc-result hr{border:none;border-top:1px solid #dbeafe;margin:12px 0}
+.calc-result table{width:100%;border-collapse:collapse;font-size:0.88rem;margin-top:8px}
+.calc-result th,.calc-result td{padding:8px 10px;text-align:left;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.calc-result th{font-weight:700;color:#1a3a6b;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.3px;background:#f8fafc}
+.calc-result tr:last-child td{border-bottom:none}
+.status-yes{color:#16a34a;font-weight:700}
+.status-no{color:#dc3545;font-weight:700}
+.calc-note{font-size:0.78rem;color:#718096;margin-top:14px;line-height:1.5}
+
+/* КАРТОЧКИ */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:12px;padding:22px;border:1px solid #e8edf5;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:6px}
+.card p{font-size:0.88rem;color:#4a5568}
+
+/* ТАБЛИЦА */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:0.88rem;min-width:620px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #eef2f7;vertical-align:top}
+th{background:#f8fafc;font-weight:700;color:#1a3a6b;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.3px}
+tr:last-child td{border-bottom:none}
+
+/* ФУТЕР */
+.site-footer{background:#0f2447;color:rgba(255,255,255,0.7);padding:36px 0;font-size:0.84rem}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
+.footer-inner a{color:rgba(255,255,255,0.85);text-decoration:none}
+
+@media (max-width:900px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .nav-links.mobile-open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:#fff;padding:18px 22px;border-bottom:1px solid #e2e8f0;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+}
+@media (max-width:640px){
+  .section{padding:40px 0}
+  .hero{padding:44px 0 40px}
+  .calc-wrap{padding:22px}
+  .calc-result table{font-size:0.82rem}
+  .calc-result th,.calc-result td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">Инвестиционные преференции КЗ · 2026</div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#calc">Калькулятор</a>
+      <a href="#tools">Инструменты</a>
+      <a href="#thresholds">Пороги</a>
+      <a href="#terms">Условия</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <h1>Калькулятор инвестиционных преференций Республики Казахстан</h1>
+    <p>Расчёт доступных инструментов по сумме инвестиций. Нормы Предпринимательского кодекса РК (ст. 283-1 — 283-5) и Налогового кодекса РК (гл. 81) в редакции с 1 января 2026 года. МРП 2026 — 4 325 ₸.</p>
+    <div class="hero-buttons">
+      <a href="#calc" class="btn btn-primary">Перейти к расчёту</a>
+      <a href="#tools" class="btn btn-outline">Сравнение инструментов</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calc">
+  <div class="container">
+    <div class="section-title">Расчёт доступных инструментов</div>
+    <p class="section-sub">Введите сумму инвестиций в тенге. Расчёт определяет, по каким порогам проходит проект и какой инструмент доступен.</p>
+    <div class="calc-wrap">
+      <div class="calc-field">
+        <label for="investmentInput">Сумма инвестиций (₸)</label>
+        <input type="number" id="investmentInput" placeholder="Введите сумму" step="1000000" min="0">
+        <div class="hint">Пример: 1 650 000 000</div>
+      </div>
+      <div class="calc-field">
+        <label for="mrpInput">МРП (₸)</label>
+        <input type="number" id="mrpInput" value="4325" step="1" min="1">
+        <div class="hint">МРП на 2026 год — 4 325 ₸ (ст. 7 Закона о республиканском бюджете на 2026–2028 годы). Значение можно изменить.</div>
+      </div>
+      <div class="calc-field">
+        <label for="typeSelect">Тип проекта</label>
+        <select id="typeSelect">
+          <option value="new">Новое производство</option>
+          <option value="expansion">Расширение / обновление действующего производства</option>
+          <option value="other">Иное (туризм, пищевая, лёгкая промышленность, гостиницы)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="calcBtn" style="width:100%;">Рассчитать</button>
+      <div class="calc-result" id="calcResult"></div>
+      <p class="calc-note">Расчёт ориентировочный. Не является юридической или финансовой рекомендацией. Точные условия — в Предпринимательском кодексе РК (ст. 283-1 — 283-5) и Налоговом кодексе РК (гл. 81). Пороги указаны в МРП; тенговый эквивалент зависит от действующего МРП на дату подачи заявки.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tools" style="background:#fff;">
+  <div class="container">
+    <div class="section-title">Сравнение инструментов</div>
+    <p class="section-sub">Три инструмента инвестиционных преференций. Предоставление преференций допускается исключительно по одному из них (п. 3-1 ст. 283 ПК РК).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th>Соглашение об инвестициях</th>
+            <th>Соглашение об инвестиционных обязательствах</th>
+            <th>Упрощённый инвестиционный контракт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Вторая сторона</strong></td><td>Уполномоченный орган (МИД РК)</td><td>Правительство РК</td><td>Уполномоченный орган (МИД РК)</td></tr>
+          <tr><td><strong>Минимальный объём инвестиций</strong></td><td>От 200 000 до 5 000 000 МРП в зависимости от типа проекта</td><td>75 000 000 МРП за 8 лет</td><td>Порог не установлен</td></tr>
+          <tr><td><strong>Уменьшение КПН на 100%</strong></td><td>Да</td><td>Нет</td><td>Нет</td></tr>
+          <tr><td><strong>Земельный налог: коэффициент 0</strong></td><td>Да</td><td>Нет</td><td>Нет</td></tr>
+          <tr><td><strong>Налог на имущество: 0%</strong></td><td>Да</td><td>Нет</td><td>Нет</td></tr>
+          <tr><td><strong>Стабильность налогового законодательства</strong></td><td>Стабильность коэффициента, ставок и размера уменьшения</td><td>Полная, 10 лет, с 5 исключениями</td><td>Нет</td></tr>
+          <tr><td><strong>Натурный грант</strong></td><td>Да, до 30%</td><td>Нет</td><td>Да, до 30%</td></tr>
+          <tr><td><strong>Право на иностранную рабочую силу</strong></td><td>Да</td><td>Нет</td><td>Нет</td></tr>
+          <tr><td><strong>Освобождение от таможенных пошлин</strong></td><td>Нет</td><td>Нет</td><td>Да, до 5 лет</td></tr>
+          <tr><td><strong>Требуется история выручки</strong></td><td>Нет</td><td>Да, тест 70% за предыдущий год</td><td>Нет</td></tr>
+          <tr><td><strong>Ограничение по размеру бизнеса</strong></td><td>Нет</td><td>Крупный или средний бизнес</td><td>Нет</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="thresholds">
+  <div class="container">
+    <div class="section-title">Пороги в МРП и тенге</div>
+    <p class="section-sub">Пороги установлены в МРП. Тенговый эквивалент рассчитан по МРП 4 325 ₸ на 2026 год.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Порог в МРП</th><th>Сумма в тенге</th><th>Где применяется</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>200 000</td><td>865 000 000</td><td>Туристские объекты на приоритетных территориях</td></tr>
+          <tr><td>1 000 000</td><td>4 325 000 000</td><td>Пищевая и лёгкая промышленность; гостиницы</td></tr>
+          <tr><td>2 000 000</td><td>8 650 000 000</td><td>Создание новых производств</td></tr>
+          <tr><td>5 000 000</td><td>21 625 000 000</td><td>Расширение и обновление действующих производств</td></tr>
+          <tr><td>75 000 000</td><td>324 375 000 000</td><td>Соглашение об инвестиционных обязательствах; условие налоговой преференции по нему</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="terms" style="background:#fff;">
+  <div class="container">
+    <div class="section-title">Ключевые условия</div>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Правило единственного выбора</h3>
+        <p>Инвестиционные преференции предоставляются исключительно по одному из трёх инструментов (п. 3-1 ст. 283 ПК РК). Комбинирование не допускается.</p>
+      </div>
+      <div class="card">
+        <h3>Правило даты МРП</h3>
+        <p>Для соглашения об инвестициях применяется МРП на дату подачи заявки. Для соглашения об инвестиционных обязательствах — МРП на 1 января года подачи заявки (п. 1 ст. 283-1, п. 1 ст. 283-2 ПК РК).</p>
+      </div>
+      <div class="card">
+        <h3>Сроки налоговых преференций</h3>
+        <p>КПН: 10 лет для новых производств, 3 года для расширения. Земельный налог: 10 лет. Налог на имущество: 8 лет (ст. 736 НК РК).</p>
+      </div>
+      <div class="card">
+        <h3>Освобождение от НДС при импорте</h3>
+        <p>Для контрактов, заключённых с 2026 года, освобождение от НДС при импорте сырья отсутствует. Сохраняется только как переходное положение ст. 839 НК РК для контрактов до 01.01.2026.</p>
+      </div>
+      <div class="card">
+        <h3>Натурный грант</h3>
+        <p>Не отменён. Перенесён в ст. 283-3 ПК РК. Предельный размер — 30% от инвестиций в долгосрочные активы. Доступен по упрощённому контракту и соглашению об инвестициях.</p>
+      </div>
+      <div class="card">
+        <h3>Срок рассмотрения заявки</h3>
+        <p>По Кодексу — 60 рабочих дней с даты регистрации заявки (п. 1 ст. 293 ПК РК). По стандарту государственной услуги — 27 рабочих дней через egov.kz (приказ № 1281).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><strong>Инвестиционные преференции КЗ · 2026</strong><br>Калькулятор. Нормы Предпринимательского кодекса РК и Налогового кодекса РК.</div>
+    <div style="max-width:420px;">Материал носит информационный характер. Не является юридической, налоговой или инвестиционной рекомендацией. Перед принятием решений необходима индивидуальная консультация.</div>
+  </div>
+</footer>
+
+<script>
+// Бургер
+const burger=document.getElementById('burger');
+const navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>navLinks.classList.toggle('mobile-open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('mobile-open')));
+
+// Форматирование
+function fmtKzt(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₸';}
+function fmtMrp(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:0})+' МРП';}
+
+// Калькулятор
+const calcBtn=document.getElementById('calcBtn');
+const resultEl=document.getElementById('calcResult');
+
+function calculate(){
+  const invRaw=document.getElementById('investmentInput').value;
+  const mrpRaw=document.getElementById('mrpInput').value;
+  const type=document.getElementById('typeSelect').value;
+
+  const inv=parseFloat(invRaw);
+  const mrp=parseFloat(mrpRaw);
+
+  if(!invRaw || isNaN(inv) || inv<=0){
+    resultEl.innerHTML='<p style="color:#dc3545;">Введите сумму инвестиций больше нуля.</p>';
+    return;
+  }
+  if(!mrpRaw || isNaN(mrp) || mrp<=0){
+    resultEl.innerHTML='<p style="color:#dc3545;">Введите корректное значение МРП.</p>';
+    return;
+  }
+
+  const mrpAmount=inv/mrp;
+
+  // Определение применимых порогов по типу проекта
+  let rows=[];
+
+  // Соглашение об инвестициях — пороги по типу
+  let aiThreshold=null;
+  let aiLabel='';
+  if(type==='new'){
+    aiThreshold=2000000;
+    aiLabel='Создание нового производства (п. 1 ст. 283-1 ПК РК)';
+  }else if(type==='expansion'){
+    aiThreshold=5000000;
+    aiLabel='Расширение / обновление действующего производства (п. 1 ст. 283-1 ПК РК)';
+  }else{
+    // other — минимальный из возможных порогов для иных категорий
+    aiThreshold=200000;
+    aiLabel='Иные категории (туризм, пищевая, лёгкая промышленность, гостиницы) — от 200 000 МРП';
+  }
+
+  const aiPass=mrpAmount>=aiThreshold;
+  rows.push({
+    tool:'Соглашение об инвестициях',
+    threshold:aiThreshold,
+    thresholdTxt:fmtMrp(aiThreshold)+' ('+fmtKzt(aiThreshold*mrp)+')',
+    pass:aiPass,
+    note:aiLabel
+  });
+
+  // Соглашение об инвестиционных обязательствах
+  const ioThreshold=75000000;
+  const ioPass=mrpAmount>=ioThreshold;
+  rows.push({
+    tool:'Соглашение об инвестиционных обязательствах',
+    threshold:ioThreshold,
+    thresholdTxt:fmtMrp(ioThreshold)+' ('+fmtKzt(ioThreshold*mrp)+')',
+    pass:ioPass,
+    note:'Порог за 8 лет (п. 1 ст. 283-2 ПК РК)'
+  });
+
+  // Упрощённый контракт — порог не установлен
+  rows.push({
+    tool:'Упрощённый инвестиционный контракт',
+    threshold:null,
+    thresholdTxt:'Порог не установлен',
+    pass:true,
+    note:'Доступен при соответствии перечню приоритетных видов деятельности (Постановление № 13)'
+  });
+
+  // Построение результата
+  let html='';
+  html+='<p><strong>Сумма инвестиций:</strong> '+fmtKzt(inv)+'</p>';
+  html+='<p><strong>Эквивалент в МРП:</strong> <span class="big">'+fmtMrp(mrpAmount)+'</span></p>';
+  html+='<p style="font-size:0.85rem;color:#718096;">При МРП '+fmtKzt(mrp)+'</p>';
+  html+='<hr>';
+
+  html+='<table><thead><tr><th>Инструмент</th><th>Порог</th><th>Доступен</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    html+='<tr>';
+    html+='<td><strong>'+r.tool+'</strong><br><span style="font-size:0.8rem;color:#718096;">'+r.note+'</span></td>';
+    html+='<td>'+r.thresholdTxt+'</td>';
+    html+='<td>'+(r.pass?'<span class="status-yes">✓ Да</span>':'<span class="status-no">✗ Нет</span>')+'</td>';
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+
+  // Итог
+  const available=rows.filter(r=>r.pass);
+  html+='<hr>';
+  if(available.length===0){
+    html+='<p><strong>Вывод:</strong> ни один инструмент не доступен при данной сумме.</p>';
+  }else{
+    html+='<p><strong>Доступные инструменты:</strong> '+available.map(r=>r.tool).join('; ')+'.</p>';
+    if(available.length>1){
+      html+='<p style="font-size:0.88rem;color:#4a5568;margin-top:6px;">Предоставление преференций допускается исключительно по одному из инструментов (п. 3-1 ст. 283 ПК РК). Необходимо выбрать один.</p>';
+    }
+  }
+
+  resultEl.innerHTML=html;
+}
+
+calcBtn.addEventListener('click',calculate);
+document.getElementById('investmentInput').addEventListener('keydown',e=>{if(e.key==='Enter')calculate();});
+</script>
+
+</body>
+</html>
